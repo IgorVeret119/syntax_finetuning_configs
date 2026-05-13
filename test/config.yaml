@@ -1,0 +1,45 @@
+dataset_config:
+  conll_test_file_path: /syntax/syntax_finetuning/src/data/conllu/UD_Russian-GSD-master/ru_gsd-ud-test.conllu
+  dev_file_path: /syntax/syntax_finetuning/src/data/dataset_simple_rel/gsd/ru_simple_gsd_conll_short_dev.json
+  test_file_path: /syntax/syntax_finetuning/src/data/dataset_simple_rel/gsd/ru_simple_gsd_conll_short_test.json
+  train_file_path: /syntax/syntax_finetuning/src/data/dataset_simple_rel/gsd/ru_simple_gsd_conll_short_train.json
+  treebank: gsd_test_grct
+  treebank_repr: grct
+finetuning:
+  batch_size: 4
+  epochs: 2
+  eval_steps: 10
+  init_lora_weights: loftq
+  lora_alpha:
+  - 16
+  - 8
+  micro_batch_size: 2
+  model_parameters:
+  - model_name: Qwen/Qwen3-0.6B-Base
+  save_epoch_adapters: true
+  save_steps: 5
+  treebank_parameters:
+  - treebank_name: gsd_test_grct
+inference:
+  model_parameters:
+  - model_name: Previous
+  seed:
+  - 1000
+  - 2000
+  treebank_parameters:
+  - index_finish: 30
+    treebank_name: gsd_test_grct
+inference_models:
+- is_instruct: true
+  max_tokens: 5000
+  metrics: []
+  model_library: vllm
+  name: Previous
+  original_model_id: Previous
+  peft_model_id: Previous
+model_config:
+  is_instruct: true
+  model_name: Qwen/Qwen3-0.6B-Base
+  per_device_eval_batch_size: 2
+  torch_empty_cache_steps: 2
+root_output_dir_path: /syntax/syntax_finetuning_configs/test

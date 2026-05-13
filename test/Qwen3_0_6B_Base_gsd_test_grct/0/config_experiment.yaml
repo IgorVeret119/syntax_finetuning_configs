@@ -1,0 +1,36 @@
+!!python/object:parameters.Parameters
+batch_size: 4
+config_name: /syntax/syntax_finetuning_configs/test/config.yaml
+cutoff_len: 512
+dataset_config: !!python/object:config.DatasetConfig
+  conll_test_file_path: /syntax/syntax_finetuning/src/data/conllu/UD_Russian-GSD-master/ru_gsd-ud-test.conllu
+  dev_file_path: /syntax/syntax_finetuning/src/data/dataset_simple_rel/gsd/ru_simple_gsd_conll_short_dev.json
+  test_file_path: /syntax/syntax_finetuning/src/data/dataset_simple_rel/gsd/ru_simple_gsd_conll_short_test.json
+  train_file_path: /syntax/syntax_finetuning/src/data/dataset_simple_rel/gsd/ru_simple_gsd_conll_short_train.json
+  treebank: gsd_test_grct
+  treebank_repr: grct
+epochs: 2
+eval_steps: 10
+experiment_number: 0
+group_by_length: false
+init_lora_weights: loftq
+learning_rate: 0.0003
+lora_alpha: 16
+lora_dropout: 0.05
+lora_r: 8
+micro_batch_size: 2
+model_config: !!python/object:config.ModelConfig
+  is_instruct: true
+  model_name: Qwen/Qwen3-0.6B-Base
+  per_device_eval_batch_size: 2
+  torch_empty_cache_steps: 2
+model_parameters:
+  model_name: Qwen/Qwen3-0.6B-Base
+output_experiment_path: /syntax/syntax_finetuning_configs/test/Qwen3_0_6B_Base_gsd_test_grct/0
+output_model_dataset_path: /syntax/syntax_finetuning_configs/test/Qwen3_0_6B_Base_gsd_test_grct
+root_output_dir_path: /syntax/syntax_finetuning_configs/test
+save_epoch_adapters: true
+save_steps: 5
+seed: 42
+treebank_parameters:
+  treebank_name: gsd_test_grct
